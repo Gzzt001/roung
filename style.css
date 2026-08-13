@@ -1,0 +1,1708 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+
+body {
+
+    font-family: "Kanit", sans-serif;
+
+    background: #f7f5f3;
+
+    color: #333;
+
+    overflow: hidden;
+
+}
+
+
+/* ==================================================
+   PAGE
+================================================== */
+
+.page {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+        translateY(35px)
+        scale(.97);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+
+}
+
+
+.page.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+}
+
+
+.page-content {
+
+    width: min(92%, 720px);
+
+    max-height: 92vh;
+
+}
+
+
+/* ==================================================
+   FONT
+================================================== */
+
+.handwriting {
+
+    font-family: "Itim", cursive;
+
+    font-weight: 400;
+
+}
+
+
+/* ==================================================
+   PAGE 1
+================================================== */
+
+#page1 {
+
+    background:
+
+        radial-gradient(
+            circle at 50% 40%,
+            #ffffff 0%,
+            #f7f5f3 60%,
+            #eeeae7 100%
+        );
+
+}
+
+
+.stars {
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    margin-bottom: 10px;
+
+    animation:
+        sparkle 2s infinite;
+
+}
+
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: .5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+.small-text {
+
+    color: #999;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+
+}
+
+
+#page1 h1 {
+
+    font-size: 40px;
+
+    color: #333;
+
+    margin-bottom: 28px;
+
+}
+
+
+.email-text {
+
+    font-family: "Itim", cursive;
+
+    font-size: 27px;
+
+    margin-top: 28px;
+
+}
+
+
+.tap-text {
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    margin-top: 12px;
+
+}
+
+
+/* ==================================================
+   ENVELOPE
+================================================== */
+
+.envelope {
+
+    position: relative;
+
+    width: 250px;
+
+    height: 170px;
+
+    margin: auto;
+
+    cursor: pointer;
+
+    filter:
+        drop-shadow(
+            0 15px 20px
+            rgba(0,0,0,.16)
+        );
+
+    animation:
+        envelopeFloat 3s
+        ease-in-out
+        infinite;
+
+}
+
+
+.envelope-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: #ed5a62;
+
+    border-radius: 7px;
+
+}
+
+
+/* กระดาษ */
+
+.paper {
+
+    position: absolute;
+
+    width: 82%;
+
+    height: 78%;
+
+    left: 9%;
+
+    top: 8%;
+
+    background: #fff;
+
+    border-radius: 4px;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 38px;
+
+    transition: .7s ease;
+
+}
+
+
+/* ฝาซอง */
+
+.flap {
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 75%;
+
+    background: #f16870;
+
+    clip-path:
+        polygon(
+            0 0,
+            50% 65%,
+            100% 0
+        );
+
+    transform-origin: top;
+
+    transition: .7s ease;
+
+    z-index: 5;
+
+}
+
+
+/* หน้าซอง */
+
+.envelope-front {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 65%;
+
+    background: #da4c4c;
+
+    clip-path:
+        polygon(
+            0 0,
+            50% 58%,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+
+    z-index: 4;
+
+}
+
+
+.envelope.open {
+
+    animation: none;
+
+}
+
+
+.envelope.open .flap {
+
+    transform:
+        rotateX(180deg);
+
+}
+
+
+.envelope.open .paper {
+
+    transform:
+        translateY(-90px);
+
+}
+
+
+@keyframes envelopeFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-9px);
+    }
+
+}
+
+
+/* ==================================================
+   PAGE 2 EMAIL
+================================================== */
+
+#page2 {
+
+    background: #f5f3f1;
+
+}
+
+
+.email-card {
+    width: min(92%, 670px);
+    min-height: 350px;
+
+    background: hsl(0, 100%, 66%);
+
+    color: white;
+
+    text-align: left;
+
+    padding: 32px 38px;
+
+    /* เงาหม่น ๆ ฟุ้งรอบกล่อง */
+    box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.28);
+
+    /* ขอบนุ่ม */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.email-card {
+
+    width: min(92%, 670px);
+
+    min-height: 350px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e62a30 0%,
+            #ed242b 45%,
+            #df2027 100%
+        );
+
+    color: white;
+
+    text-align: left;
+
+    padding: 32px 38px;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.18),
+        0 5px 15px rgba(0, 0, 0, 0.08);
+
+    border: 1px solid rgba(0, 0, 0, 0.04);
+
+    animation:
+        emailAppear .8s ease;
+}
+
+@keyframes emailAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+.email-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+
+    opacity: .8;
+
+    font-family:
+        "Itim",
+        cursive;
+
+}
+
+
+.email-line {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    font-size: 15px;
+
+}
+
+
+.email-line span {
+
+    opacity: .65;
+
+}
+
+
+.email-message {
+
+    margin-top: 50px;
+
+    font-family:
+        "Itim",
+        cursive;
+
+    font-size: 23px;
+
+    line-height: 1.5;
+
+    min-height: 65px;
+
+}
+
+
+.text-button {
+
+    display: block;
+
+    margin: 35px auto 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+
+}
+
+
+/* ==================================================
+   RED PAGE
+================================================== */
+
+.red-page {
+
+    background:
+
+        radial-gradient(
+            circle at 50% 35%,
+            #ef343a,
+            #e9272d 60%,
+            #d91f25
+        );
+
+    color: white;
+
+}
+
+
+.floating-icons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-bottom: 18px;
+
+    font-size: 25px;
+
+}
+
+
+.floating-icons span {
+
+    animation:
+        iconFloat 2s
+        ease-in-out
+        infinite;
+
+}
+
+
+.floating-icons span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.floating-icons span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.floating-icons span:nth-child(4) {
+    animation-delay: .6s;
+}
+
+.floating-icons span:nth-child(5) {
+    animation-delay: .8s;
+}
+
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(0);
+    }
+
+    50% {
+        transform:
+            translateY(-8px)
+            rotate(5deg);
+    }
+
+}
+
+
+/* ==================================================
+   MAIN PHOTO
+================================================== */
+
+.main-photo {
+
+    position: relative;
+
+    width: 230px;
+
+    height: 230px;
+
+    margin: auto;
+
+    padding: 8px;
+
+    background: white;
+
+    box-shadow:
+        0 15px 35px
+        rgba(0,0,0,.25);
+
+    transform:
+        rotate(-2deg);
+
+    animation:
+        photoAppear .8s ease;
+
+}
+
+
+.main-photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+.tape {
+
+    position: absolute;
+
+    width: 75px;
+
+    height: 20px;
+
+    background:
+        rgba(255,255,255,.7);
+
+    left: 50%;
+
+    top: -10px;
+
+    transform:
+        translateX(-50%)
+        rotate(-3deg);
+
+    z-index: 3;
+
+}
+
+
+@keyframes photoAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            rotate(-10deg)
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            rotate(-2deg)
+            translateY(0);
+
+    }
+
+}
+
+
+.birthday-title {
+
+    font-size: 40px;
+
+    line-height: 1.1;
+
+    margin:
+        25px 0
+        15px;
+
+}
+
+
+.birthday-description {
+
+    max-width: 520px;
+
+    margin: auto;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+.white-button,
+.red-button {
+
+    margin-top: 28px;
+
+    padding:
+        10px 22px;
+
+    border-radius: 30px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.white-button {
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,.8);
+
+    color: white;
+
+}
+
+
+.white-button:hover {
+
+    background: white;
+
+    color: #e9272d;
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.red-button {
+
+    background: #e9272d;
+
+    color: white;
+
+    border: none;
+
+    box-shadow:
+        0 8px 20px
+        rgba(233,39,45,.2);
+
+}
+
+
+.red-button:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+/* ==================================================
+   MEMORIES
+================================================== */
+
+.memories-page {
+
+    background:
+
+        radial-gradient(
+            circle at top,
+            #ffffff,
+            #f3efec
+        );
+
+    overflow-y: auto;
+
+    align-items: flex-start;
+
+    padding:
+        40px 0;
+
+}
+
+
+.memories-content {
+
+    padding-bottom: 50px;
+
+}
+
+
+.section-title {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: #e9272d;
+
+}
+
+
+.section-title h1 {
+
+    color: #333;
+
+    font-size: 36px;
+
+}
+
+
+.section-subtitle {
+
+    color: #999;
+
+    margin-top: 5px;
+
+}
+
+
+/* รูปทั้งหมด */
+
+.photo-grid {
+
+    margin:
+        35px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, 1fr);
+
+    gap: 20px;
+
+    align-items: center;
+
+}
+
+
+.memory-card {
+
+    background: white;
+
+    padding: 8px 8px 14px;
+
+    box-shadow:
+        0 12px 30px
+        rgba(0,0,0,.12);
+
+    transition:
+        transform .35s,
+        box-shadow .35s;
+
+}
+
+
+.memory-card:hover {
+
+    transform:
+        rotate(0)
+        translateY(-8px)
+        scale(1.03);
+
+    box-shadow:
+        0 18px 40px
+        rgba(0,0,0,.18);
+
+}
+
+
+.memory-card img {
+
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    object-fit: cover;
+
+    cursor: pointer;
+
+}
+
+
+.memory-card p {
+
+    font-family:
+        "Itim",
+        cursive;
+
+    font-size: 15px;
+
+    margin-top: 8px;
+
+}
+
+
+/* จัดตำแหน่งรูป */
+
+.card1 {
+
+    grid-column:
+        1 / 3;
+
+    transform:
+        rotate(-3deg);
+
+}
+
+
+.card2 {
+
+    grid-column:
+        3 / 5;
+
+    transform:
+        rotate(3deg);
+
+    margin-top: 30px;
+
+}
+
+
+.card3 {
+
+    grid-column:
+        5 / 7;
+
+    transform:
+        rotate(-2deg);
+
+}
+
+
+.card4 {
+
+    grid-column:
+        2 / 4;
+
+    transform:
+        rotate(2deg);
+
+    margin-top: -10px;
+
+}
+
+
+.card5 {
+
+    grid-column:
+        4 / 6;
+
+    transform:
+        rotate(-3deg);
+
+    margin-top: 20px;
+
+}
+
+
+/* ==================================================
+   IMAGE POPUP
+================================================== */
+
+.image-popup {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.75);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    z-index: 9999;
+
+    transition: .3s;
+
+}
+
+
+.image-popup.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+
+.image-popup img {
+
+    max-width: 85%;
+
+    max-height: 85%;
+
+    object-fit: contain;
+
+    border:
+        8px solid white;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.5);
+
+}
+
+
+.close {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 30px;
+
+    color: white;
+
+    font-size: 40px;
+
+    cursor: pointer;
+
+}
+
+
+/* ==================================================
+   LETTER
+================================================== */
+
+.letter-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+.letter-paper {
+
+    width: min(95%, 650px);
+
+    max-height: 65vh;
+
+    overflow-y: auto;
+
+    padding: 35px 40px;
+
+    background: #fff8f5;
+
+    color: #5c3535;
+
+    text-align: left;
+
+    /* ขอบหม่น + เงาฟุ้ง */
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.10),
+        0 10px 30px rgba(0, 0, 0, 0.10);
+
+    /* ขอบกระดาษ */
+    border: 1px solid rgba(0, 0, 0, 0);
+
+    position: relative;
+}
+
+
+.letter-decoration {
+
+    position: absolute;
+
+    right: 25px;
+
+    top: 15px;
+
+    color: #e9272d;
+
+    font-size: 25px;
+
+}
+
+
+.letter-paper h2 {
+
+    font-size: 29px;
+
+    color: #d9282e;
+
+    margin-bottom: 25px;
+
+}
+
+
+.letter-paper p {
+
+    white-space: pre-line;
+
+    font-family:
+        "Itim",
+        cursive;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+}
+
+
+.signature {
+
+    text-align: right;
+
+    font-family:
+        "Itim",
+        cursive;
+
+    font-size: 21px;
+
+    margin-top: 25px;
+
+    color: #d9282e;
+
+}
+
+
+/* ==================================================
+   MUSIC PAGE
+================================================== */
+
+.music-page {
+
+    background:
+
+        radial-gradient(
+            circle at 50% 40%,
+            #ffffff,
+            #f4f0ed
+        );
+
+}
+
+
+.music-decoration {
+
+    color: #e9272d;
+
+    font-size: 45px;
+
+    letter-spacing: 15px;
+
+    font-family:
+        "Itim",
+        cursive;
+
+    animation:
+        noteFloat 2s infinite;
+
+}
+
+
+@keyframes noteFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-8px);
+    }
+
+}
+
+
+.music-page h1 {
+
+    font-size: 42px;
+
+    line-height: 1.1;
+
+    margin:
+        20px 0;
+
+}
+
+
+.music-description {
+
+    color: #888;
+
+    line-height: 1.7;
+
+}
+
+
+/* music player */
+
+.music-player {
+
+    width: min(100%, 450px);
+
+    margin:
+        30px auto 10px;
+
+    padding: 14px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    text-align: left;
+
+    box-shadow:
+        0 12px 35px
+        rgba(0,0,0,.1);
+
+}
+
+
+.album-cover {
+
+    width: 60px;
+
+    height: 60px;
+
+    background: #e9272d;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: white;
+
+    font-size: 27px;
+
+}
+
+
+.song-info {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin-left: 15px;
+
+}
+
+
+.song-info strong {
+
+    font-size: 17px;
+
+}
+
+
+.song-info span {
+
+    color: #999;
+
+    font-size: 13px;
+
+}
+
+
+.play-button {
+
+    width: 45px;
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #e9272d;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+}
+
+
+/* visualizer */
+
+.visualizer {
+
+    height: 35px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 4px;
+
+}
+
+
+.visualizer i {
+
+    width: 4px;
+
+    height: 7px;
+
+    background: #e9272d;
+
+    border-radius: 5px;
+
+}
+
+
+.visualizer.playing i {
+
+    animation:
+        musicBar .7s
+        ease-in-out
+        infinite alternate;
+
+}
+
+
+.visualizer i:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.visualizer i:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.visualizer i:nth-child(4) {
+    animation-delay: .3s;
+}
+
+.visualizer i:nth-child(5) {
+    animation-delay: .4s;
+}
+
+.visualizer i:nth-child(6) {
+    animation-delay: .25s;
+}
+
+.visualizer i:nth-child(7) {
+    animation-delay: .15s;
+}
+
+
+@keyframes musicBar {
+
+    from {
+        height: 6px;
+    }
+
+    to {
+        height: 30px;
+    }
+
+}
+
+
+/* ==================================================
+   FINAL
+================================================== */
+
+.final-page {
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #ffffff,
+            #f4f0ed
+        );
+
+}
+
+
+.final-decoration {
+
+    color: #e9272d;
+
+    font-size: 20px;
+
+}
+
+
+.big-heart {
+
+    font-size: 90px;
+
+    margin: 20px;
+
+    animation:
+        heartbeat 1.3s
+        infinite;
+
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform:
+            scale(1);
+    }
+
+    50% {
+        transform:
+            scale(1.13);
+    }
+
+}
+
+
+.final-page h1 {
+
+    font-size: 45px;
+
+}
+
+
+.final-page p {
+
+    color: #888;
+
+    margin-top: 10px;
+
+}
+
+
+.final-page h2 {
+
+    color: #e9272d;
+
+    font-size: 38px;
+
+    margin-top: 25px;
+
+}
+
+
+.final-hearts {
+
+    color: #e9272d;
+
+    margin-top: 25px;
+
+    font-size: 25px;
+
+}
+
+
+/* ==================================================
+   FLOATING HEART EFFECT
+================================================== */
+
+#effects {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 10000;
+
+}
+
+
+.effect-heart {
+
+    position: absolute;
+
+    bottom: -30px;
+
+    animation:
+        heartFloat
+        linear
+        forwards;
+
+}
+
+
+@keyframes heartFloat {
+
+    from {
+
+        transform:
+            translateY(0)
+            rotate(0);
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        transform:
+            translateY(-110vh)
+            rotate(180deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+
+    #page1 h1 {
+
+        font-size: 34px;
+
+    }
+
+
+    .envelope {
+
+        width: 215px;
+
+        height: 145px;
+
+    }
+
+
+    .email-card {
+
+        padding:
+            28px 22px;
+
+    }
+
+
+    .email-message {
+
+        margin-top: 35px;
+
+        font-size: 20px;
+
+    }
+
+
+    .main-photo {
+
+        width: 190px;
+
+        height: 190px;
+
+    }
+
+
+    .birthday-title {
+
+        font-size: 34px;
+
+    }
+
+
+    .birthday-description {
+
+        font-size: 15px;
+
+    }
+
+
+    .section-title h1 {
+
+        font-size: 29px;
+
+    }
+
+
+    .photo-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 15px;
+
+    }
+
+
+    .memory-card {
+
+        grid-column: auto !important;
+
+        margin-top: 0 !important;
+
+    }
+
+
+    .letter-paper {
+
+        padding:
+            28px 22px;
+
+        max-height: 67vh;
+
+    }
+
+
+    .letter-paper p {
+
+        font-size: 17px;
+
+    }
+
+
+    .music-page h1 {
+
+        font-size: 36px;
+
+    }
+
+
+    .big-heart {
+
+        font-size: 75px;
+
+    }
+
+
+    .final-page h1 {
+
+        font-size: 38px;
+
+    }
+
+
+    .final-page h2 {
+
+        font-size: 32px;
+
+    }
+
+}

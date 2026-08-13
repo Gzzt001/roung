@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>รวงข้าว</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- เอฟเฟกต์ -->
+    <div id="effects"></div>
+
+    <!-- เพลง -->
+    <audio id="music" loop>
+        <source src="music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- ==================================================
+         PAGE 1 : ENVELOPE
+    ================================================== -->
+
+    <section class="page active" id="page1">
+
+        <div class="page-content">
+
+        
+        
+
+            <h1 class="handwriting">
+                เป็นไง๊
+            </h1>
+
+
+            <!-- ซองจดหมาย -->
+
+            <div
+                class="envelope"
+                onclick="openEnvelope()"
+            >
+
+                <div class="envelope-back"></div>
+
+                <div class="paper">
+
+                    <span></span>
+
+                </div>
+
+                <div class="flap"></div>
+
+                <div class="envelope-front"></div>
+
+            </div>
+
+
+            <p class="email-text">
+                มีใครส่งรัยมา
+            </p>
+
+        
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         PAGE 2 : EMAIL
+    ================================================== -->
+
+    <section class="page" id="page2">
+
+        <div class="email-card">
+
+            <div class="email-header">
+
+            
+
+                <span></span>
+
+                <span></span>
+
+            </div>
+
+
+            <div class="email-line">
+
+                <span>From:</span>
+
+                <strong>
+                    จากเราเองงงงงงงงง
+                </strong>
+
+            </div>
+
+
+            <div class="email-line">
+
+                <span>To:</span>
+
+                <strong>
+                    รวงข้าว
+                </strong>
+
+            </div>
+
+
+            <div class="email-message">
+
+                <p id="emailTyping"></p>
+
+            </div>
+
+
+            <button
+                class="text-button"
+                onclick="nextPage(3)"
+            >
+                ไหนมีอะไร
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         PAGE 3 : BIRTHDAY
+    ================================================== -->
+
+    <section class="page red-page" id="page3">
+
+        <div class="page-content birthday-content">
+
+        
+
+
+            <!-- รูป -->
+
+            <div class="main-photo">
+
+                <div class="tape"></div>
+
+                <img
+                    src="photo/IMG_2817.png"
+                    alt="IMG_2817.png"
+                >
+
+            </div>
+
+
+            <h1 class="birthday-title handwriting">
+
+                เเฮปปี้เบิร์ดเดย์นะข้าว
+        
+            </h1>
+
+
+            <p class="birthday-description">
+
+                ขอบคุณที่ยังอยู่ด้วยกันนะจริงๆเลย
+            </p>
+
+
+            <button
+                class="white-button"
+                onclick="nextPage(4)"
+            >
+                มีอะไรอีกหว่า
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         PAGE 4 : MEMORIES
+    ================================================== -->
+
+    <section class="page memories-page" id="page4">
+
+        <div class="page-content memories-content">
+
+            <div class="section-title">
+
+              
+
+                <h1 class="handwriting">
+                    เราสุ่มภาพมาดูสิผ่านไรกันมาเยอะเลย ตลกไหม555
+                </h1>
+
+            
+
+            </div>
+
+
+            <p class="section-subtitle">
+                เทอยังจำอะไรตลกๆเเบบนี้ได้ไหมคิดถึงงง
+            </p>
+
+
+            <div class="photo-grid">
+
+
+                <div class="memory-card card1">
+
+                    <img
+                        src="photo/C48F4F2A-3805-417D-B336-EFE7983202C9.jpg"
+                        alt="Memory 1"
+                        onclick="showImage(this.src)"
+                    >
+
+                    <p>
+                        เทอกินข้าวกระเพราหมูตุ๋นน่ากินมากจริงๆเราอยากกินมากๆเเต่ทำเป็นไม่อยากกินไม่รู้ทำไมเหมือนกัน555เเล้วก็เเอบถ่ายเทอด้วยเเบบไม่ทันตั้งตัว
+                    </p>
+
+                </div>
+
+
+                <div class="memory-card card2">
+
+                    <img
+                        src="photo/IMG_3302.jpg"
+                        alt="Memory 2"
+                        onclick="showImage(this.src)"
+                    >
+
+                    <p>
+                        ไปกินหมูกระทะะที่ชะอำำำำเเต่เสียดายไม่ได้เอาเตาปิงย่างไปเลยตอนนั้นหมูมันก็เด้งๆ 5555อยากไปอีกหาวันไปกันเราชอบเล่นทะเลกับเทอมากมันมันส์ดี
+                    </p>
+
+                </div>
+
+
+                <div class="memory-card card3">
+
+                    <img
+                        src="photo/IMG_6216.jpg"
+                        alt="Memory 3"
+                        onclick="showImage(this.src)"
+                    >
+
+                    <p>
+                        อันนี้ไม่มีอะไรเราหัวโล้นเเอบถ่ายเทอตอนหลับ ตั้งเเต่คบกับเทอมาเราหัวโล้นบ่อยมาไม่รู้ทำไม
+                    </p>
+
+                </div>
+
+
+                <div class="memory-card card4">
+
+                    <img
+                        src="photo/IMG_9070.jpg"
+                        alt="Memory 4"
+                        onclick="showImage(this.src)"
+                    >
+
+                    <p>
+                        อันนี้ไปกินไอติมร้านลับร้านที่เทอชอบที่สุด
+                    </p>
+
+                </div>
+
+
+                <div class="memory-card card5">
+
+                    <img
+                        src="photo/IMG_9289.jpg"
+                        alt="Memory 5"
+                        onclick="showImage(this.src)"
+                    >
+
+                    <p>
+                        อันนี้คือสุดๆสนุกมากเลยเเล้วก็เหนื่อยมากๆด้วยทำกับเทอเราชอบมากกกกกเเต่ก็เหนื่อยมากคิดถึงช่วฃปิดเทอมมมที่ขายของกับเทอสนุกมากๆจริงๆๆๆ
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="red-button"
+                onclick="nextPage(5)"
+            >
+                มีอะไรอยากบอกเทอ
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         IMAGE POPUP
+    ================================================== -->
+
+    <div
+        class="image-popup"
+        id="imagePopup"
+        onclick="closeImage()"
+    >
+
+        <span class="close">
+            ×
+        </span>
+
+        <img id="popupImage">
+
+    </div>
+
+
+
+    <!-- ==================================================
+         PAGE 5 : LETTER
+    ================================================== -->
+
+    <section class="page red-page" id="page5">
+
+        <div class="page-content letter-content">
+
+            <div class="letter-paper">
+
+                <div class="letter-decoration">
+                    
+                </div>
+
+
+                <h2 class="handwriting">
+                    สุขสันต์วันเกิดนะ รวงข้าว
+                </h2>
+
+
+                <p id="longLetter"></p>
+
+
+
+            </div>
+
+
+            <button
+                class="white-button"
+                onclick="nextPage(6)"
+            >
+                ยังไม่หมดอีกเหร๋อ
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         PAGE 6 : MUSIC
+    ================================================== -->
+
+    <section class="page music-page" id="page6">
+
+        <div class="page-content">
+
+            <div class="music-decoration">
+            
+            </div>
+
+
+            <h1 class="handwriting">
+                เพลงนี้ให้เทอคืน
+                <br>
+            </h1>
+
+
+            <p class="music-description">
+
+                จำได้ไหม
+
+            </p>
+
+
+            <!-- Music Player -->
+
+            <div class="music-player">
+
+
+                <div class="album-cover">
+
+                    :)
+
+                </div>
+
+
+                <div class="song-info">
+
+                    <strong>
+                       
+                    </strong>
+
+                    <span>
+                        
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="play-button"
+                    id="playButton"
+                    onclick="toggleMusic()"
+                >
+                    ▶
+                </button>
+
+            </div>
+
+
+            <!-- Visualizer -->
+
+            <div
+                class="visualizer"
+                id="visualizer"
+            >
+
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+
+            <button
+                class="red-button"
+                onclick="nextPage(7)"
+            >
+                สุดท้ายจริงๆเเละ
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         PAGE 7 : FINAL
+    ================================================== -->
+
+    <section class="page final-page" id="page7">
+
+        <div class="page-content">
+
+          
+
+
+
+
+            <h1 class="handwriting">
+                เราขอบคุณเทอทุกๆอย่างจริงๆนะ
+            </h1>
+
+
+            <p>
+                ขอบคุณที่ทำให้อะไรหลายๆอย่างในชีวิตเรามันดีขึ้น
+            </p>
+
+
+            <h2 class="handwriting">
+                เรารักเทอนะ
+                <br>
+                ไม่เคยรักน้อยลงเลย
+            </h2>
+
+
+
+        </div>
+
+    </section>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
